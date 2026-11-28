@@ -1,9 +1,9 @@
-fastapi[standard]==0.162.5
+fastapi[standard]==0.165.0
 Pillow==13.0.0
-puremagic==2.2.0
+puremagic==2.3.0
 optimum-onnx[onnxruntime]==0.1.0
-pydantic-settings==2.16.2
+pydantic-settings==2.16.3
 mediapipe==1.2.3
-ultralytics==8.4.211
-supervision==0.31.7
-ai-edge-litert==2.3.0
+ultralytics==8.4.220
+supervision==0.32.3
+ai-edge-litert==2.4.1

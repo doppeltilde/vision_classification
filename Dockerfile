@@ -1,23 +1,29 @@
-FROM python:3.14.10-slim
+FROM ogarcia/archlinux:latest
+
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    git \
-    libgl1 \
-    libegl1 \
-    libgles2 \
-    libglib2.0-0 \
-    libgl1-mesa-dri \
-    libglx0 \
-    && rm -rf /var/lib/apt/lists/*
+RUN pacman -Syu --noconfirm && \
+    pacman -S --noconfirm --needed \
+        python \
+        python-pip \
+        git \
+        mesa \
+        libglvnd \
+        libegl \
+        libgles \
+        glib2 \
+        && pacman -Scc --noconfirm
 
 COPY requirements.txt /app/
 
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install --upgrade pip && \
-    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu && \
-    pip install -r requirements.txt && \
-    pip list | grep -E 'torch|nvidia|triton|onnxruntime' && echo "Installation verified"
+    python -m pip install --upgrade pip --break-system-packages && \
+    python -m pip install --break-system-packages \
+        torch torchvision torchaudio \
+        --index-url https://download.pytorch.org/whl/cpu && \
+    python -m pip install --break-system-packages -r requirements.txt && \
+    python -m pip list | grep -E 'torch|nvidia|triton|onnxruntime' && \
+    echo "Installation verified"
 
 COPY . /app
 

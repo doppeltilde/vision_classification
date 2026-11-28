@@ -8,3 +8,5 @@ dump.txt
 /.vscode
 .DS_STORE
 runs
+/models/models--*
+/models/.locks
