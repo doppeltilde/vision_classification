@@ -1,7 +1,7 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
 from PIL import Image, UnidentifiedImageError
 import io, puremagic, os, base64
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 import logging
 
 from src.middleware.auth import get_api_key
