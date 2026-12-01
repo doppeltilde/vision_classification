@@ -37,7 +37,7 @@ Future<void> main() async {
 
 Future<Uint8List> fetchNetworkImage() async {
   final examplePic = Uri.parse(
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Great_Pyrenees_Mountain_Dog_2.png/1024px-Great_Pyrenees_Mountain_Dog_2.png",
+    "https://www.akc.org/wp-content/uploads/2017/11/Greyhound-running.jpg",
   );
   print(url);
 

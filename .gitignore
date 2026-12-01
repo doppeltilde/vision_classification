@@ -12,3 +12,4 @@ runs
 /models/.locks
 /rust/target
 /rust/.env
+/examples/rust/target
