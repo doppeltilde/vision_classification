@@ -10,6 +10,6 @@ dump.txt
 runs
 /models/models--*
 /models/.locks
-/rust/target
-/rust/.env
+/experimental/rust/target
+/experimental/rust/.env
 /examples/rust/target
